@@ -12,6 +12,9 @@ export default function SignIn() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+    const [errorr, setErrorr] = useState(false);
+    const [MessageErrorr, setMessageErrorr] = useState("");
+
   return (
     <div>
       <Helmet>
@@ -51,6 +54,8 @@ export default function SignIn() {
                 .catch((error) => {
                   const errorCode = error.code;
                   const errorMessage = error.message;
+                  setErrorr(true);
+                  setMessageErrorr(errorMessage)
                   console.log(errorMessage);
                 });
             }}
@@ -60,6 +65,7 @@ export default function SignIn() {
           <p className="account">
             <Link to="/Signup">Sin Up</Link>
           </p>
+          {errorr && <p>{MessageErrorr}</p> }
         </form>
       </main>
       <Footer />
