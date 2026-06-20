@@ -26,7 +26,15 @@ export default function Basic() {
 <Header/>
 {/* <main className='page-content'>Basic pages</main> */}
 {/* <Content data="Basic" /> */}
-<main className='page-content'>welcome {user.displayName}</main>
+<main>
+  <div  className='basic-page'>
+    <p>User Name: {user.displayName}</p>
+    <p>Email: {user.email}</p>
+    <p>Account Created: {user.metadata.creationTime}</p>
+      <p>Last sign in: {user.metadata.lastSignInTime}</p>
+<button className='delete'>Delete Acconut</button>
+  </div>
+</main>
 <Footer/>
 </>
   )

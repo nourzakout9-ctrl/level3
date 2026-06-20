@@ -113,3 +113,27 @@ form p{
 .auth a:hover {
   opacity: 0.85;
 }
+/* basic-page*/
+.basic-page{
+  justify-content: center;
+  align-items: center;
+}
+.basic-page p{
+  padding: 10px;
+  font-size: 20px;
+}
+.light .basic-page p{
+  color:black;
+}
+.delete{
+  margin-top: 25px;
+  background-color: red;
+  padding: 7px;
+  font-size: 15px;
+  border-radius: 2px;
+  border-color: red;
+  line-height: 1.5;
+}
+.delete:hover{
+  color: black;
+}
