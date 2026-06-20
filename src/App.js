@@ -5,6 +5,7 @@ import Framework from "./pages/Framework";
 import Tips from "./pages/Tips";
 import Singin from "./pages/SignIn";
 import Singup from "./pages/SignUp";
+import Error404 from "./pages/Error404";
 import {useContext } from "react";
 import Data from "./context/Data";
 
@@ -20,7 +21,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
-    errorElement: <h1>Not Found</h1>,
+    errorElement: <Error404/>,
   },
   {
     path: "/Basic",
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
   {
     path: "/Tips",
     element: <Tips/>,
+  },
+  {
+    path: "*",
+    element: <Error404/>,
   },
 ]);
 function App() {
