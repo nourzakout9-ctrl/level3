@@ -5,8 +5,11 @@ import { Link } from "react-router";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/Config";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export default function SignIn() {
+    let navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   return (
@@ -40,6 +43,7 @@ export default function SignIn() {
                 .then((userCredential) => {
                   // Signed in
                   const user = userCredential.user;
+                  navigate("/");
                   // ...
                   console.log(user)
                   console.log("sign in");
