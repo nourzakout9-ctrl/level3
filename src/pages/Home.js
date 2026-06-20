@@ -4,6 +4,8 @@ import { Helmet} from 'react-helmet-async';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from "../firebase/Config";
 import { Link } from "react-router";
+import { sendEmailVerification } from "firebase/auth";
+
 //loading
 //not sign in
 //sign in without email verification
@@ -48,7 +50,16 @@ if (loading) {
             <main>
               <div>
                 <p>we send you an email to verify your account</p>
-                <button className="delete">Send again</button>
+                <button className="delete"
+                onClick={() => {
+                  sendEmailVerification(auth.currentUser)
+  .then(() => {
+    // Email verification sent!
+  console.log("sent again")
+  });
+
+                }
+                }>Send again</button>
               </div>
             </main>
             <Footer/>
