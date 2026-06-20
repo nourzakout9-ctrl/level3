@@ -14,6 +14,8 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
     const [errorr, setErrorr] = useState(false);
     const [MessageErrorr, setMessageErrorr] = useState("");
+    const [resetEmail, setResetEmail] = useState(false);
+    const [showForm, setShowForm] = useState("");
 
   return (
     <div>
@@ -80,11 +82,25 @@ setMessageErrorr("error");
             <Link to="/Signup">Sin Up</Link>
           </p>
           {errorr && <p>{MessageErrorr}</p> }
+          <p className="reset-pass" onClick={() => {
+            setShowForm("show-reset-password")
+          }
+          }>reset password</p>
         </form>
-        <form className="reset-password">
-          <div className="close">X</div>
+        <form className={`reset-password ${showForm}`}>
+          <div className="close" onClick={() => {
+            setShowForm("")
+          }
+          }>X</div>
           <input required placeholder="email:" type="email"/>
-          <button>Reset Password</button>
+          <button
+          onClick={(eo) => {
+            eo.preventDefault()
+            setResetEmail(true);
+          }
+          }>Reset Password</button>
+{resetEmail && <p className="reset-email">Please check your email to reset your password</p>
+}
         </form>
       </main>
       <Footer />
