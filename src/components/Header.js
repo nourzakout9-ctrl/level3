@@ -62,9 +62,9 @@ export default function Header() {
       }
       }
        className="main-list">
-        <NavLink className="main-link">
+        <button className="main-link signout">
           Sign out
-        </NavLink>
+        </button>
       </li>}  
     </ul>
   </header>
