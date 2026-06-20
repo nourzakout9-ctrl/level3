@@ -7,16 +7,17 @@ import { auth } from "../firebase/Config";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import "./SignIn.css";
+import { sendPasswordResetEmail } from "firebase/auth";
 export default function SignIn() {
-    let navigate = useNavigate();
+  let navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-    const [errorr, setErrorr] = useState(false);
-    const [MessageErrorr, setMessageErrorr] = useState("");
-    const [resetEmail, setResetEmail] = useState(false);
-    const [showForm, setShowForm] = useState("");
-
+  const [errorr, setErrorr] = useState(false);
+  const [MessageErrorr, setMessageErrorr] = useState("");
+  const [resetEmail, setResetEmail] = useState(false);
+  const [showForm, setShowForm] = useState("");
+  const [rsestPassword, setRsestPassword] = useState("");
   return (
     <div>
       <Helmet>
@@ -50,29 +51,29 @@ export default function SignIn() {
                   const user = userCredential.user;
                   navigate("/");
                   // ...
-                  console.log(user)
+                  console.log(user);
                   console.log("sign in");
                 })
                 .catch((error) => {
                   const errorCode = error.code;
                   const errorMessage = error.message;
                   setErrorr(true);
-                 switch(errorCode){
-                  case "auth/invalid-email":
-                    setMessageErrorr("wrong email");
-                  break;
-                  case "auth/invalid-credential":
-                     setMessageErrorr("wrong password");
-                  break;
-                  case "auth/too-many-requests":
-                       setMessageErrorr("try later!");
-                  break;
-                  case "auth/missing-password":
-                       setMessageErrorr("enter password");
-                  break;
-                  default: 
-setMessageErrorr("error");
-                 }
+                  switch (errorCode) {
+                    case "auth/invalid-email":
+                      setMessageErrorr("wrong email");
+                      break;
+                    case "auth/invalid-credential":
+                      setMessageErrorr("wrong password");
+                      break;
+                    case "auth/too-many-requests":
+                      setMessageErrorr("try later!");
+                      break;
+                    case "auth/missing-password":
+                      setMessageErrorr("enter password");
+                      break;
+                    default:
+                      setMessageErrorr("error");
+                  }
                 });
             }}
           >
@@ -81,26 +82,56 @@ setMessageErrorr("error");
           <p className="account">
             <Link to="/Signup">Sin Up</Link>
           </p>
-          {errorr && <p>{MessageErrorr}</p> }
-          <p className="reset-pass" onClick={() => {
-            setShowForm("show-reset-password")
-          }
-          }>reset password</p>
+          {errorr && <p>{MessageErrorr}</p>}
+          <p
+            className="reset-pass"
+            onClick={() => {
+              setShowForm("show-reset-password");
+            }}
+          >
+            reset password
+          </p>
         </form>
         <form className={`reset-password ${showForm}`}>
-          <div className="close" onClick={() => {
-            setShowForm("")
-          }
-          }>X</div>
-          <input required placeholder="email:" type="email"/>
+          <div
+            className="close"
+            onClick={() => {
+              setShowForm("");
+            }}
+          >
+            X
+          </div>
+          <input
+            onChange={(eo) => {
+              setRsestPassword(eo.target.value);
+            }}
+            required
+            placeholder="email:"
+            type="email"
+          />
           <button
-          onClick={(eo) => {
-            eo.preventDefault()
-            setResetEmail(true);
-          }
-          }>Reset Password</button>
-{resetEmail && <p className="reset-email">Please check your email to reset your password</p>
-}
+            onClick={(eo) => {
+              eo.preventDefault();
+
+              sendPasswordResetEmail(auth, rsestPassword)
+                .then(() => {
+                  // Password reset email sent!
+                  setResetEmail(true);
+                })
+                .catch((error) => {
+                  const errorCode = error.code;
+                  const errorMessage = error.message;
+                  console.log(errorMessage);
+                });
+            }}
+          >
+            Reset Password
+          </button>
+          {resetEmail && (
+            <p className="reset-email">
+              Please check your email to reset your password
+            </p>
+          )}
         </form>
       </main>
       <Footer />
