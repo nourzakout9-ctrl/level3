@@ -55,8 +55,22 @@ export default function SignIn() {
                   const errorCode = error.code;
                   const errorMessage = error.message;
                   setErrorr(true);
-                  setMessageErrorr(errorMessage)
-                  console.log(errorMessage);
+                 switch(errorCode){
+                  case "auth/invalid-email":
+                    setMessageErrorr("wrong email");
+                  break;
+                  case "auth/invalid-credential":
+                     setMessageErrorr("wrong password");
+                  break;
+                  case "auth/too-many-requests":
+                       setMessageErrorr("try later!");
+                  break;
+                  case "auth/missing-password":
+                       setMessageErrorr("enter password");
+                  break;
+                  default: 
+setMessageErrorr("error");
+                 }
                 });
             }}
           >
