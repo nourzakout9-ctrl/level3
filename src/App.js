@@ -7,6 +7,7 @@ import Singin from "./pages/SignIn";
 import Singup from "./pages/SignUp";
 import {useContext } from "react";
 import Data from "./context/Data";
+
 const router = createBrowserRouter([
     {
     path: "/Signin",

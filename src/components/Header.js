@@ -4,7 +4,11 @@ import { FaRegSun, FaRegMoon } from "react-icons/fa6";
 import '../Theme.css';
 import {useContext } from "react";
 import Data from "../context/Data";
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from "../firebase/Config";
+
 export default function Header() {
+    const [user, loading, error] = useAuthState(auth);
       const {theme, changeTheme} = useContext(Data);
 
   return (
@@ -21,16 +25,16 @@ export default function Header() {
 
 
     <ul className="flex">
-      <li className="main-list">
+      {!user && <li className="main-list">
         <NavLink className="main-link" to="/Signin">
           Sign In
         </NavLink>
-      </li>
-      <li className="main-list">
+      </li>}
+      {!user && <li className="main-list">
         <NavLink className="main-link" to="/Signup">
           Sign Up
         </NavLink>
-      </li>
+      </li>}
       <li className="main-list">
         <NavLink className="main-link" to="/Basic">
           Basics
