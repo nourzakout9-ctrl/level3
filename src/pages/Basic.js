@@ -11,11 +11,31 @@ export default function Basic() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
   useEffect(() => {
-    if (!user) {
+    if (!user && !loading) {
       navigate("/");
     }
   });
+if (loading) {
+    return (
+      <div>
+<Header/>
+      <main><p>Initialising User...</p></main>  
+        <Footer/>
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <Header/>
+      <main><p>Error: {error}</p></main>  
+        <Footer/>
+      
+      </div>
+    );
+  }
 
+  if (user) {
   return (
     <>
       <Helmet>
@@ -23,18 +43,16 @@ export default function Basic() {
         <meta name="description" content="Basic Page" />
       </Helmet>
       <Header />
-      {/* <main className='page-content'>Basic pages</main> */}
-      {/* <Content data="Basic" /> */}
       <main>
         <div className="basic-page">
           <p>User Name: {user.displayName}</p>
           <p>Email: {user.email}</p>
           <p>
             Account Created:
-            <Moment fromNow date={user.metadata.creationTime} />
+            <Moment className="moment-text" fromNow date={user.metadata.creationTime} />
           </p>
           <p>
-            Last sign in: <Moment fromNow date={user.metadata.lastSignInTime} />
+            Last sign in: <Moment className="moment-text" fromNow date={user.metadata.lastSignInTime} />
           </p>
           <button className="delete">Delete Acconut</button>
         </div>
@@ -42,4 +60,5 @@ export default function Basic() {
       <Footer />
     </>
   );
+}
 }

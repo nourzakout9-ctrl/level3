@@ -22,7 +22,7 @@ export default function Header() {
     onClick={() => {
       changeTheme(theme === "light"? "dark" : "light")
     }
-    }><FaRegSun/><FaRegMoon/></button>
+    }>{theme === "light"?<FaRegSun/> : <FaRegMoon/>}</button>
 
 
     <ul className="flex">
