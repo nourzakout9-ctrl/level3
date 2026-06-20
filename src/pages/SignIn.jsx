@@ -10,7 +10,6 @@ import "./SignIn.css";
 import { sendPasswordResetEmail } from "firebase/auth";
 export default function SignIn() {
   let navigate = useNavigate();
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorr, setErrorr] = useState(false);
@@ -18,6 +17,58 @@ export default function SignIn() {
   const [resetEmail, setResetEmail] = useState(false);
   const [showForm, setShowForm] = useState("");
   const [rsestPassword, setRsestPassword] = useState("");
+
+  const signInBTN = (eo) => {
+    eo.preventDefault();
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        navigate("/");
+        // ...
+        console.log(user);
+        console.log("sign in");
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorMessage)
+        setErrorr(true);
+        switch (errorCode) {
+          case "auth/invalid-email":
+            setMessageErrorr("wrong email");
+            break;
+          case "auth/invalid-credential":
+            setMessageErrorr("wrong password");
+            break;
+          case "auth/too-many-requests":
+            setMessageErrorr("try later!");
+            break;
+          case "auth/missing-password":
+            setMessageErrorr("enter password");
+            break;
+          default:
+            setMessageErrorr("error");
+        }
+      });
+  };
+
+  const resetPassBTN = (eo) => {
+    eo.preventDefault();
+
+    sendPasswordResetEmail(auth, rsestPassword)
+      .then(() => {
+        // Password reset email sent!
+        setResetEmail(true);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorMessage);
+        console.log(errorCode);
+      });
+  };
+
   return (
     <div>
       <Helmet>
@@ -44,37 +95,7 @@ export default function SignIn() {
           />
           <button
             onClick={(eo) => {
-              eo.preventDefault();
-              signInWithEmailAndPassword(auth, email, password)
-                .then((userCredential) => {
-                  // Signed in
-                  const user = userCredential.user;
-                  navigate("/");
-                  // ...
-                  console.log(user);
-                  console.log("sign in");
-                })
-                .catch((error) => {
-                  const errorCode = error.code;
-                  const errorMessage = error.message;
-                  setErrorr(true);
-                  switch (errorCode) {
-                    case "auth/invalid-email":
-                      setMessageErrorr("wrong email");
-                      break;
-                    case "auth/invalid-credential":
-                      setMessageErrorr("wrong password");
-                      break;
-                    case "auth/too-many-requests":
-                      setMessageErrorr("try later!");
-                      break;
-                    case "auth/missing-password":
-                      setMessageErrorr("enter password");
-                      break;
-                    default:
-                      setMessageErrorr("error");
-                  }
-                });
+              signInBTN(eo);
             }}
           >
             Sign in
@@ -111,18 +132,7 @@ export default function SignIn() {
           />
           <button
             onClick={(eo) => {
-              eo.preventDefault();
-
-              sendPasswordResetEmail(auth, rsestPassword)
-                .then(() => {
-                  // Password reset email sent!
-                  setResetEmail(true);
-                })
-                .catch((error) => {
-                  const errorCode = error.code;
-                  const errorMessage = error.message;
-                  console.log(errorMessage);
-                });
+              resetPassBTN(eo);
             }}
           >
             Reset Password
