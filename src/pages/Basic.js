@@ -14,6 +14,9 @@ export default function Basic() {
     if (!user && !loading) {
       navigate("/");
     }
+      if(!user.emailVerified){
+          navigate("/");
+        }
   });
 if (loading) {
     return (
@@ -36,6 +39,7 @@ if (loading) {
   }
 
   if (user) {
+    if(user.emailVerified){
   return (
     <>
       <Helmet>
@@ -61,4 +65,5 @@ if (loading) {
     </>
   );
 }
+  }
 }
