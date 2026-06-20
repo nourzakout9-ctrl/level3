@@ -1,9 +1,12 @@
 import Footer from '../components/Footer';
 import Header from "../components/Header";
 import { Helmet} from 'react-helmet-async';
-
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from "../firebase/Config";
+import { Link } from "react-router";
 
 export default function Home() {
+    const [user, loading, error] = useAuthState(auth);
 
   return (
       <div>
@@ -11,7 +14,7 @@ export default function Home() {
         <title>Home Page</title>
       </Helmet>
   <Header/>
-  <main className="hero-section">
+{user &&   <main className="hero-section">
     <div className="hero-text">
       <h2>Start your journey with Web Development</h2>
       <p>Learn step-by-step and build real projects.</p>
@@ -24,7 +27,11 @@ export default function Home() {
       alt=""
       className="hero-img"
     />
-  </main>
+  </main>}
+  {!user && 
+  <main className='auth'>
+    <p><Link to="/Signin">Sign in</Link> to continue</p>
+    </main>}
   <Footer/>
 </div>
   )
