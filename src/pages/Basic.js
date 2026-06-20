@@ -25,7 +25,8 @@ export default function Basic() {
       </Helmet>
 <Header/>
 {/* <main className='page-content'>Basic pages</main> */}
-<Content data="Basic" />
+{/* <Content data="Basic" /> */}
+<main className='page-content'>welcome {user.displayName}</main>
 <Footer/>
 </>
   )
