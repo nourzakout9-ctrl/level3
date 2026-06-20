@@ -6,7 +6,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/Config";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-
+import "./SignIn.css";
 export default function SignIn() {
     let navigate = useNavigate();
 
@@ -80,6 +80,11 @@ setMessageErrorr("error");
             <Link to="/Signup">Sin Up</Link>
           </p>
           {errorr && <p>{MessageErrorr}</p> }
+        </form>
+        <form className="reset-password">
+          <div className="close">X</div>
+          <input required placeholder="email:" type="email"/>
+          <button>Reset Password</button>
         </form>
       </main>
       <Footer />
