@@ -6,6 +6,7 @@ import {useContext } from "react";
 import Data from "../context/Data";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from "../firebase/Config";
+import { signOut } from "firebase/auth";
 
 export default function Header() {
     const [user, loading, error] = useAuthState(auth);
@@ -35,21 +36,36 @@ export default function Header() {
           Sign Up
         </NavLink>
       </li>}
-      <li className="main-list">
+      {user &&  <li className="main-list">
         <NavLink className="main-link" to="/Basic">
           Basics
         </NavLink>
-      </li>
-      <li className="main-list">
+      </li>}
+      {user &&  <li className="main-list">
         <NavLink className="main-link" to="/Framework">
       Frameworks
         </NavLink>
-      </li>
-      <li className="main-list">
+      </li>}
+      {user &&  <li className="main-list">
         <NavLink className="main-link" to="/Tips">
           Tips
         </NavLink>
-      </li>
+      </li>}
+      {user && <li onClick={() => {
+        signOut(auth).then(() => {
+  // Sign-out successful.
+  console.log("success sign out")
+}).catch((error) => {
+  // An error happened.
+  console.log("fail sign out")
+});
+      }
+      }
+       className="main-list">
+        <NavLink className="main-link">
+          Sign out
+        </NavLink>
+      </li>}  
     </ul>
   </header>
     </div>
